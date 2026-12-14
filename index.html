@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التقييم الشخصي والفرق</title>
+<meta name="claude:search" content="صفحة روابط تقييم شخصية: تفتح من كود QR وتعرض لكل شخص أزرار فورمات التقييم الخاصة به، تقييم ذاتي وتقييم الزملاء والمديرين والفريق. تصميم بسيط بشريط علوي داكن وأزرار كبيرة مناسبة للموبايل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121413);--ink:light-dark(#141615,#eef0ee);--mut:light-dark(#5c625f,#a3aaa6);--top:#0b5d63;--card:light-dark(#f1f3f2,#1c201f);--line:light-dark(#d8dcda,#2c3231);--acc:#ffd23f;--ok:light-dark(#0b7a4b,#4fd18f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+header{background:var(--top);color:#fff;padding:28px max(5vw,18px) 34px}
+.org{margin:0;font-size:15px;opacity:.85}
+h1{margin:4px 0 0;font-size:clamp(30px,7vw,44px);line-height:1.1;font-weight:700}
+.hi{margin:14px 0 0;font-size:19px}
+.hi b{background:var(--acc);color:#141615;padding:0 8px;border-radius:4px}
+main{max-width:640px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:6px;font-weight:600}
+.bar{flex:1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.how{color:var(--mut);font-size:15px;margin:0 0 18px}
+h2{font-size:17px;margin:22px 0 8px;color:var(--mut);font-weight:600}
+a.f{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}
+a.f:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a.f .n{flex:1;font-size:18px;font-weight:600;overflow-wrap:anywhere}
+a.f .n small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+a.f .go{flex:none;width:36px;height:36px;border-radius:50%;background:var(--top);color:#fff;display:grid;place-items:center;font-size:20px}
+a.f.seen .go{background:var(--ok)}
+a.f.seen .n small::after{content:" · فتحته قبل كده"}
+.empty{padding:30px 0;font-size:18px}
+footer{color:var(--mut);font-size:14px;text-align:center;padding:0 16px 30px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<p class="org">خدمة تيموثاوس</p>
+<h1>التقييم الشخصي والفرق</h1>
+<p class="hi" id="hi" hidden></p>
+</header>
+<main id="m">
+<p class="empty">الصفحة دي بتفتح من كود الـQR اللي على الكارت بتاعك. صوّر الكود بكاميرا الموبايل، وهتظهرلك روابط التقييم الخاصة بيك.</p>
+</main>
+<footer>كل رابط بيفتح الفورم والترميز السري بتاعك مكتوب فيه. ما تبعتش الكارت أو الصفحة لحد.</footer>
+<script>
+{
+const B='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CD7DQLzAake9O2pRb2SGT8e0lCFTkiFMlCLq-7Bt4BZU';
+const Q1={S:'rdd737972507a47ccb582df0e86a400d2',P:'rf700b0db06024a318e113d798fe83408',M:'r8ffd3d858337478f89e7e0a7db830afb',D:'rc19d6f974a134d2db2a37feebab5067d'};
+const F={
+C:{S:['Q1RMNUFHQjlOVzBOWjc5WDI1VFkyUlE5Wi4u'],P:['OUdEVzYySkJPT0NIWFlWTjQ2TUhEUzhWQy4u','r9d93f0f0e74c45848650b2597ffd5ae5'],M:['MzEzUzI0U0JEVFZNMUdOTkRBTVcxN0czOC4u','r2d75d69436e64e59b4c691b6d1c64cf5'],D:['Q0FFUkZCMVkxNUFZRTBGN1pPNDNXRENYUy4u','r227e68fafdb44756bff3853b37f88d8e']},
+H:{S:['MzIxVDdIVVdSRVhJTzBIM1NMNjdDTDZZSC4u'],P:['NlJFWldOSkpYUTQ4NkMwVU01SjhDSldKVy4u','r9eed883cc54245ab9de795b94aed9b14'],M:['N0NKWVJQWUM1MUZEU0UxNTM1SzgwMVUxVi4u','r88ce7704a87446a18f713e5cab55c884'],D:['MTlXR0hMRDYyUzNBVkpMUk5WNEs3ODNUVC4u','r53c6109c5912414a94b2eb3b8fe96558']},
+A:{S:['ODZWUzVPSkVJWFlWVDZIWEZJMk9BMFk4Uy4u'],P:['MjdWUU9RUDJRUkxYRDVXMUwzOEVTMlFZSy4u','rd33b24a52184453f82323bef153bcf40'],M:['NjFDR01GVTM2S0Y5SUJaUFk3OFNaRVdaRS4u','r5af8313d5f9d497f9234a4224284519b'],D:['M0tXRFJWTDNOV1VBMU9aWExSWUZNWlNXQS4u','r1adcaa6e7131432ca172db3cf7d7188f']},
+N:{S:['MVBSQlk4TFVHTU40SzQwRU44TVM3N01FUy4u'],P:['NkxWTjFTU1ZKQUowSkw2SUVMUEREUzZINi4u','rcdbdb3ae0c1e4135ac2407e466a61329'],M:['Nzk1MUYwTU9IMlE1WkkwRjY0UFRYTTkyUy4u','rc9020af764d742528000c34cf51fca97'],D:['RU4yUTkyQzZGVFhUN0FBQVUwTlJHOFkzQy4u','r16b8b52b31ca49279e3ddeefa565607b']}};
+const RN={C:'القاهرة',H:'سوهاج',A:'أسيوط',N:'المنيا'};
+const G=[['S','تقييمي لذاتي'],['P','زملائي'],['M','مديري'],['D','فريقي (المرؤوسين)']];
+const T={S:'تقييم ذاتي',P:'تقييم زميل',M:'تقييم مدير',D:'تقييم مرؤوس'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function b32(s){const a='abcdefghijklmnopqrstuvwxyz234567';let bits=0,v=0,out=[];for(const ch of s.toLowerCase()){const i=a.indexOf(ch);if(i<0)throw 0;v=(v<<5)|i;bits+=5;if(bits>=8){out.push((v>>(bits-8))&255);bits-=8}}return new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(out))}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'[]');localStorage.setItem(k,JSON.stringify(v))}catch(e){return []}}
+function render(){
+  const h=location.hash.slice(1);if(!h)return;
+  let L;try{L=b32(h).split('\n')}catch(e){return}
+  const [r,code,who,...rest]=L, f=F[r];if(!f||!code)return;
+  const items=rest.filter(Boolean).map(x=>({t:x[0],n:x.slice(1)})).filter(x=>f[x.t]);if(!items.length)return;
+  const url=x=>{const [id,q2]=f[x.t];let u=B+id+'&'+Q1[x.t]+'='+encodeURIComponent(code);if(q2)u+='&'+q2+'='+encodeURIComponent('"'+x.n+'"');return u};
+  const key='seen-'+code, seen=new Set(store(key));
+  const hi=document.getElementById('hi');hi.hidden=false;hi.innerHTML='أهلًا <b>'+esc(who||'')+'</b> · '+esc(RN[r]);
+  let html='<div class="prog"><span id="pc"></span><div class="bar"><i id="pb"></i></div></div><p class="how">اضغط على كل اسم، املأ الفورم واضغط «إرسال»، وبعدين ارجع للصفحة دي للي بعده.</p>';
+  for(const [t,lab] of G){const xs=items.filter(x=>x.t===t);if(!xs.length)continue;
+    html+=(t==='S'?'':'<h2>'+lab+'</h2>')+xs.map(x=>{const k=t+x.n;return '<a class="f'+(seen.has(k)?' seen':'')+'" data-k="'+esc(k)+'" href="'+esc(url(x))+'" target="_blank" rel="noopener"><span class="n">'+(t==='S'?'تقييمي لذاتي':esc(x.n))+'<small>'+T[t]+'</small></span><span class="go" aria-hidden="true">←</span></a>'}).join('')}
+  const m=document.getElementById('m');m.innerHTML=html;
+  const upd=()=>{const n=m.querySelectorAll('a.seen').length;document.getElementById('pc').textContent='فتحت '+n+' من '+items.length;document.getElementById('pb').style.width=(100*n/items.length)+'%'};
+  m.addEventListener('click',e=>{const a=e.target.closest('a.f');if(!a)return;a.classList.add('seen');seen.add(a.dataset.k);store(key,[...seen]);upd()});
+  upd();
+}
+render();addEventListener('hashchange',render);
+}
+</script>
+</body>
+</html>
