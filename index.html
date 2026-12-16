@@ -49,7 +49,7 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:0 16px 30px}
 <h1>التقييم الشخصي والفرق</h1>
 <p class="hi" id="hi" hidden></p>
 </header>
-<section class="note" aria-labelledby="nt"><div>
+<section class="note" id="nt-box" aria-labelledby="nt" hidden><div>
 <h2 id="nt">تنبيهات مهمة قبل أن تبدأ</h2>
 <ol>
 <li><b>الترميز السري</b>أول خانة في كل فورم فيها الترميز السري الخاص بيك ومكتوب تلقائيًا. من فضلك ما تعدّلهوش ولا تمسحه، لأنه هو اللي بيربط التقييم بيك مع الحفاظ على سرّيته.</li>
@@ -86,7 +86,7 @@ function render(){
   const items=rest.filter(Boolean).map(x=>({t:x[0],n:x.slice(1)})).filter(x=>f[x.t]);if(!items.length)return;
   const url=x=>{const [id,q2]=f[x.t];let u=B+id+'&'+Q1[x.t]+'='+encodeURIComponent(code);if(q2)u+='&'+q2+'='+encodeURIComponent('"'+x.n+'"');return u};
   const key='seen-'+code, seen=new Set(store(key));
-  const hi=document.getElementById('hi');hi.hidden=false;hi.innerHTML='أهلًا <b>'+esc(who||'')+'</b> · '+esc(RN[r]);
+  const hi=document.getElementById('hi');hi.hidden=false;document.getElementById("nt-box").hidden=false;hi.innerHTML='أهلًا <b>'+esc(who||'')+'</b> · '+esc(RN[r]);
   let html='<div class="prog"><span id="pc"></span><div class="bar"><i id="pb"></i></div></div><p class="how">اضغط على كل اسم، املأ الفورم واضغط «إرسال»، وبعدين ارجع للصفحة دي للي بعده.</p>';
   for(const [t,lab] of G){const xs=items.filter(x=>x.t===t);if(!xs.length)continue;
     html+=(t==='S'?'':'<h2>'+lab+'</h2>')+xs.map(x=>{const k=t+x.n;return '<a class="f'+(seen.has(k)?' seen':'')+'" data-k="'+esc(k)+'" href="'+esc(url(x))+'" target="_blank" rel="noopener"><span class="n">'+(t==='S'?'تقييمي لذاتي':esc(x.n))+'<small>'+T[t]+'</small></span><span class="go" aria-hidden="true">←</span></a>'}).join('')}
