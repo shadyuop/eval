@@ -32,6 +32,13 @@ a.f .go{flex:none;width:36px;height:36px;border-radius:50%;background:var(--top)
 a.f.seen .go{background:var(--ok)}
 a.f.seen .n small::after{content:" · فتحته قبل كده"}
 .empty{padding:30px 0;font-size:18px}
+.note{max-width:640px;margin:22px auto 0;padding:0 max(4vw,16px)}
+.note>div{background:light-dark(#fff8e1,#2a2614);border:1px solid light-dark(#f0d27a,#5a4c1c);border-inline-start:5px solid #e0a800;border-radius:12px;padding:14px 18px}
+.note h2{margin:0 0 6px;color:var(--ink);font-size:18px;font-weight:700}
+.note ol{margin:0;padding-inline-start:22px}
+.note li{margin:8px 0;font-size:16px}
+.note li b{display:block}
+.note .end{margin:10px 0 0;font-size:15px;color:var(--mut)}
 footer{color:var(--mut);font-size:14px;text-align:center;padding:0 16px 30px}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -42,6 +49,17 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:0 16px 30px}
 <h1>التقييم الشخصي والفرق</h1>
 <p class="hi" id="hi" hidden></p>
 </header>
+<section class="note" aria-labelledby="nt"><div>
+<h2 id="nt">تنبيهات مهمة قبل أن تبدأ</h2>
+<ol>
+<li><b>الترميز السري</b>أول خانة في كل فورم فيها الترميز السري الخاص بيك ومكتوب تلقائيًا. من فضلك ما تعدّلهوش ولا تمسحه، لأنه هو اللي بيربط التقييم بيك مع الحفاظ على سرّيته.</li>
+<li><b>اسم الشخص اللي بتقيّمه</b>الاسم في القائمة المنسدلة متحدد مسبقًا حسب توزيع التقييم. من فضلك ما تغيّروش، ولو لاحظت إن فيه اسم مش مظبوط تواصل معانا بدل ما تعدّله.</li>
+<li><b>سرّية الروابط</b>الكارت والصفحة والروابط دي خاصة بيك أنت بس. من فضلك ما تشاركهاش مع أي حد، حتى لو من نفس الفريق.</li>
+<li><b>سرّية إجاباتك</b>التقييمات بيراجعها خبير خارجي، ومفيش أي شخص في تيموثاوس كلها يقدر يشوف إجاباتك. اكتب رأيك بصراحة وراحة.</li>
+<li><b>صلاحية التقييم</b>أي تقييم يتغيّر فيه الترميز السري أو الاسم المحدد هيُعتبر لاغيًا ومش هيدخل في النتائج، وهيتم الرجوع للشخص اللي عمل التغيير للاستفسار عن السبب.</li>
+</ol>
+<p class="end">شكرًا لأمانتك وتعاونك، التزامك بالخطوات دي بيضمن إن التقييم يكون عادل ودقيق للجميع.</p>
+</div></section>
 <main id="m">
 <p class="empty">الصفحة دي بتفتح من كود الـQR اللي على الكارت بتاعك. صوّر الكود بكاميرا الموبايل، وهتظهرلك روابط التقييم الخاصة بيك.</p>
 </main>
